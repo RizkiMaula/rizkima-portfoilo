@@ -1,0 +1,60 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+:root {
+  --page: #ffffff;
+  --band: #e9f2f0;
+  --ink: #10302c;
+  --muted: #4b635f;
+  --line: #c9d8d5;
+  --accent: #0f766e;
+  --on-accent: #ffffff;
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --page: #0d2421;
+  --band: #14312d;
+  --ink: #e6f1ef;
+  --muted: #a3bcb7;
+  --line: #2b4a45;
+  --accent: #6fd6c8;
+  --on-accent: #0d2421;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --font-display: 'Bricolage Grotesque Variable', sans-serif;
+  --font-sans: 'Instrument Sans Variable', sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
